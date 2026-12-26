@@ -1,8 +1,8 @@
 # Gears.Data.Spreadsheet
 
-Excel workbook (`.xlsx`) provider for Gears.Data, built on [ClosedXML](https://www.nuget.org/packages/ClosedXML) for reading and writing workbooks and [StereoDB](https://www.nuget.org/packages/StereoDB) as an in-memory store.
+Excel workbook (`.xlsx`) provider for Gears.Framework, built on [ClosedXML](https://www.nuget.org/packages/ClosedXML) for reading and writing workbooks and [StereoDB](https://www.nuget.org/packages/StereoDB) as an in-memory store.
 
-Each record type gets its own sheet. The workbook is loaded into memory once, on first use, and exposed through the standard Gears.Data API. Changes stay in memory until you save them. Saving updates rows in place, so a workbook people also edit by hand keeps its formatting, formulas and extra columns.
+Each record type gets its own sheet. The workbook is loaded into memory once, on first use, and exposed through the standard Gears.Framework API. Changes stay in memory until you save them. Saving updates rows in place, so a workbook people also edit by hand keeps its formatting, formulas and extra columns.
 
 ## Usage
 
@@ -70,7 +70,7 @@ Cells keep their native types:
 - `bool` values are written as booleans.
 - Enums, `Guid` and `Key` values are written as text.
 
-Reading a cell converts it to the property's type. A number goes into an `int`, `decimal` or enum, a date into a `DateOnly`, and a time into a `TimeOnly`. Text cells, such as `"42"` typed into a numeric column or `"hardware"` in an enum column, go through Gears.Data.Conversion:
+Reading a cell converts it to the property's type. A number goes into an `int`, `decimal` or enum, a date into a `DateOnly`, and a time into a `TimeOnly`. Text cells, such as `"42"` typed into a numeric column or `"hardware"` in an enum column, go through Gears.Framework's data type converters:
 
 - `[ConversionProvider(ConversionProviderType = typeof(PercentDataTypeConverter))]` picks the provider (format strings, culture, number styles) for a property.
 - `SpreadsheetOptions.ConversionProvider` sets the default provider.
@@ -183,12 +183,12 @@ Writes go to a temporary file that then replaces the workbook, so a failed save 
 
 The first operation in a process takes about 2.5 s longer while ClosedXML warms up. The file is about 640 KB.
 
-## Part of Gears.Data
+## Part of Gears.Framework
 
-This library is one piece of [Gears.Data](https://github.com/TernaryTech-io/Gears.Data), a framework that simplifies working with data from multiple sources (files, databases and APIs) behind one CRUD-style API (`Fetch`, `Insert`, `Update`, `Upsert`, `Delete`, `AsQueryable`) with attribute-driven auto-configuration.
+This library is one piece of [Gears.Framework](https://github.com/TernaryTech-io/Gears.Framework), a framework that simplifies working with data from multiple sources (files, databases and APIs) behind one CRUD-style API (`Fetch`, `Insert`, `Update`, `Upsert`, `Delete`, `AsQueryable`) with attribute-driven auto-configuration.
 
-Targets `net9.0` and `net10.0`. Early and actively evolving; APIs may change.
+Targets `net10.0`. Early and actively evolving; APIs may change.
 
 ## License
 
-See [LICENSE](LICENSE).
+See [LICENSE](https://github.com/TernaryTech-io/Gears.Data.Spreadsheet/blob/main/LICENSE).

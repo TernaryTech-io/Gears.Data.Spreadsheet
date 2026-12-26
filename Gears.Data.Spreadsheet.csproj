@@ -4,6 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <Description>Excel workbook (.xlsx) provider for Gears.Framework: read, query and write sheets through the same API as a database.</Description>
+    <PackageTags>gears;data;excel;xlsx;spreadsheet</PackageTags>
     <Company>Ternary Technology, LLC</Company>
     <ApplicationIcon>gears.ico</ApplicationIcon>
     <PackageIcon>gears.png</PackageIcon>
@@ -22,7 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Core\Gears.Data.Core.csproj" />
+    <ProjectReference Include="..\..\Gears.Framework\Gears.Framework.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Update="gears.png;LICENSE;README.md" Pack="true" PackagePath="\" />
